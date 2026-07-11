@@ -1,19 +1,16 @@
-pipeline {
-    agent {
-        label 'electronics'
-    }
+pipeline{
+  agent { label 'electronics' }
 
-    stages {
-        stage('Hello') {
-            steps {
-                echo "Hello Jenkins"
-            }
-        }
-
-        stage('Hello-Second') {
-            steps {
-                echo "Hello Jenkins Second"
-            }
-        }
+  stages {
+    stage ('Hello'){ steps { echo "Hello Jenkins" } }
+    stage ('Hello-second'){ steps { echo "Hello Jenkins" } }
+  }
+  post {
+    success{
+      echo "Pipeline Pass"
     }
+    failure {
+      echo "Pipeline failed"
+    }
+  }
 }
